@@ -1,0 +1,21 @@
+services:
+  quarkcoin-coind:
+    image: ghcr.io/arqop/quark:v0.10.8.0
+    platform: linux/amd64
+    restart: unless-stopped
+    stop_grace_period: 2m
+    user: "10001:10001"
+    command: ["-datadir=/home/quarkcoin/.quarkcoin", "-conf=/home/quarkcoin/.quarkcoin/quarkcoin.conf", "-daemon=0", "-printtoconsole"]
+    ports: ["14821:14821/tcp"]
+    volumes:
+      - type: bind
+        source: ./quark-data
+        target: /home/quarkcoin/.quarkcoin
+        bind: {create_host_path: false}
+    healthcheck:
+      test: ["CMD", "quark-cli", "-datadir=/home/quarkcoin/.quarkcoin", "-conf=/home/quarkcoin/.quarkcoin/quarkcoin.conf", "getblockcount"]
+      interval: 30s
+      timeout: 10s
+      retries: 6
+      start_period: 3m
+    logging: {driver: local}
