@@ -3,7 +3,7 @@ services:
     networks:
       quarkcoin_rpc_backend:
         ipv4_address: 10.240.39.2
-    image: ghcr.io/arqop/quark:v0.10.8.0
+    image: ghcr.io/arqop/quark:v0.10.8.0-arqop1
     platform: linux/amd64
     restart: unless-stopped
     stop_grace_period: 2m
