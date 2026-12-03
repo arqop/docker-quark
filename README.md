@@ -1,5 +1,7 @@
 # ARQOP Quark image
 
+[![Image build](https://github.com/arqop/docker-quark/actions/workflows/publish.yml/badge.svg)](https://github.com/arqop/docker-quark/actions/workflows/publish.yml)
+
 This repository builds Quark Core `v0.10.8.0` for `linux/amd64` from the existing source fork [`arqop/quark`](https://github.com/arqop/quark), pinned to commit `b3dc5f2f37732b49b581572a041931df1484e329`. The codeload archive SHA-256 is `8d2afd89105be860ecc75ecc77fbeb19fee20c3520d106c5b89c3a859149c50b`.
 
 The Dockerfile uses the pinned Ubuntu 18.04 build and runtime base, with the existing GCC linker and `chainparams.cpp` compatibility edits. It checks both executables' runtime links and version, and runs `quarkd` as UID/GID 10001 with a real `/home/quarkcoin`. Image materials use MIT; the source `COPYING` notice is retained in `/usr/share/doc/quark/`.

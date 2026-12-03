@@ -1,5 +1,8 @@
 services:
   quarkcoin-coind:
+    networks:
+      quarkcoin_rpc_backend:
+        ipv4_address: 10.240.39.2
     image: ghcr.io/arqop/quark:v0.10.8.0
     platform: linux/amd64
     restart: unless-stopped
@@ -13,9 +16,17 @@ services:
         target: /home/quarkcoin/.quarkcoin
         bind: {create_host_path: false}
     healthcheck:
-      test: ["CMD", "quark-cli", "-datadir=/home/quarkcoin/.quarkcoin", "-conf=/home/quarkcoin/.quarkcoin/quarkcoin.conf", "getblockcount"]
+      test: ["CMD", "quark-cli", "-datadir=/home/quarkcoin/.quarkcoin", "-conf=/home/quarkcoin/.quarkcoin/quarkcoin.conf", "-rpcconnect=10.240.39.2", "getblockcount"]
       interval: 30s
-      timeout: 10s
-      retries: 6
-      start_period: 3m
+      timeout: 60s
+      retries: 10
+      start_period: 30m
     logging: {driver: local}
+
+networks:
+  quarkcoin_rpc_backend:
+    driver: bridge
+    enable_ipv6: true
+    ipam:
+      config:
+        - subnet: "10.240.39.0/24"
