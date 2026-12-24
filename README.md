@@ -19,3 +19,6 @@ docker compose up -d
 ```
 
 For migrations, preserve the existing config, wallet and full datadir. In particular, check CPU mining settings before starting the new container. The Elias node's existing wallet and 12-thread mining configuration are part of its current behavior. The published image is `ghcr.io/arqop/quark:v0.10.8.0`.
+
+
+The Elias deployment variant v0.10.8.0-arqop1-pos starts one wallet staking worker alongside the configured PoW miners. Staking requires an unlocked wallet and UTXOs that meet Quark mainnet stake age.

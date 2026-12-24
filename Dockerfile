@@ -11,7 +11,8 @@ RUN curl --fail --show-error --location --retry 3 "https://codeload.github.com/a
  && echo "$SOURCE_ARCHIVE_SHA256  source.tar.gz" | sha256sum --check --strict \
  && mkdir source && tar -xzf source.tar.gz -C source --strip-components=1
 WORKDIR /tmp/source
-RUN sed -i 's/-fno-pie/-no-pie/g' configure.ac \
+COPY enable-pos-worker.py /tmp/enable-pos-worker.py
+RUN python3 /tmp/enable-pos-worker.py && sed -i 's/-fno-pie/-no-pie/g' configure.ac \
  && sed -Ei '/base58Prefixes.*= *list_of/s/;/.convert_to_container<std::vector<unsigned char> >();/' src/chainparams.cpp \
  && ./autogen.sh \
  && CPPFLAGS="${CPPFLAGS:-} -DBOOST_BIND_GLOBAL_PLACEHOLDERS" ./configure --with-incompatible-bdb --with-daemon --with-utils --without-gui --without-miniupnpc --disable-tests \
